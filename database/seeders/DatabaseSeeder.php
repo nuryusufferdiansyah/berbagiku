@@ -15,12 +15,25 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // Create admin user
-
         User::create([
             'name' => 'user',
             'email' => 'user@bansos.com',
             'role' => 'user', // default user biasa
             'password' => Hash::make('user123'),
+        ]);
+
+        User::create([
+            'name' => 'fawaz',
+            'email' => 'fawaz@bansos.com',
+            'role' => 'admin', // default user biasa
+            'password' => Hash::make('orangcina'),
+        ]);
+
+        User::create([
+            'name' => 'Parni Handayani',
+            'email' => 'yani@bansos.com',
+            'role' => 'admin', // default user biasa
+            'password' => Hash::make('palembang'),
         ]);
 
 

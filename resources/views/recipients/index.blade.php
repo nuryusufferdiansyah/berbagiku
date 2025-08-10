@@ -1,4 +1,5 @@
 @extends('layouts.app')
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
 @section('title', 'Data Penerima')
 
@@ -25,7 +26,8 @@
                     <tr>
                         <th>QR Code</th>
                         <th>Nama Anak</th>
-                        <th>Nama Orang Tua</th>
+                        <th>Nama Ayah</th>
+                        <th>Nama Ibu</th>
                         <th>Sekolah</th>
                         <th>Kelas</th>
                         <th>Status</th>
@@ -39,14 +41,17 @@
                                 <span class="badge bg-primary">{{ $recipient->qr_code }}</span>
                             </td>
                             <td>{{ $recipient->child_name }}</td>
-                            <td>{{ $recipient->parent_name }}</td>
+                            <td>{{ $recipient->Ayah_name }}</td>
+                            <td>{{ $recipient->Ibu_name }}</td>
                             <td>{{ $recipient->school_name }}</td>
                             <td>{{ $recipient->class }}</td>
                             <td>
-                                @if($recipient->is_distributed)
-                                    <span class="badge bg-success">Sudah Menerima</span>
+                                @if($recipient->is_distributed && $recipient->registrasi)
+                                    <a href=""><i class="bi bi-check-all"></i>Completed</a>
+                                @elseif ($recipient->registrasi && !$recipient->is_distributed)
+                                    <a href=""><i class="bi bi-check"></i>Sudah registrasi</a>
                                 @else
-                                    <span class="badge bg-warning">Belum Menerima</span>
+                                    <a href=""><i class="bi bi-x"></i>Belum registrasi</a>
                                 @endif
                             </td>
                             <td>
